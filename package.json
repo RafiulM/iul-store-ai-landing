@@ -14,7 +14,7 @@
   "dependencies": {
     "@ai-sdk/react": "^3.0.5",
     "@openrouter/ai-sdk-provider": "^1.5.4",
-    "ai": "^6.0.5",
+    "ai": "^5.0.0",
     "clsx": "^2.1.1",
     "dotenv": "^17.2.3",
     "drizzle-orm": "^0.45.1",
