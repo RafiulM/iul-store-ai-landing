@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { useChat, Message } from "@ai-sdk/react";
+import { useChat } from "@ai-sdk/react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   MessageCircle,
@@ -93,26 +93,7 @@ export default function ChatbotWidget() {
   // Manual input state management for AI SDK v5+
   const [input, setInput] = useState("");
 
-  const { messages, sendMessage, status } = useChat({
-    api: "/api/chat",
-    initialMessages: [
-      {
-        id: "welcome",
-        role: "assistant",
-        content:
-          "Halo! 👋 Selamat datang di IUL Store. Saya asisten virtual yang siap membantu Anda menemukan komponen PC terbaik. Ada yang bisa saya bantu hari ini?",
-      },
-    ],
-    onResponse: (response) => {
-      console.log("[Chatbot] Response received", response);
-    },
-    onFinish: (message) => {
-      console.log("[Chatbot] Stream finished", message);
-    },
-    onError: (error) => {
-      console.error("[Chatbot] Stream error", error);
-    },
-  });
+  const { messages, sendMessage, status } = useChat({});
 
   const isLoading = status === "submitted" || status === "streaming";
 
